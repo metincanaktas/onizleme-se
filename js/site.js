@@ -249,7 +249,7 @@
   /* 13. Phone drawer. */
   const dugme = d.querySelector('.menu-dugme'), cek = d.getElementById('cekmece');
   const ac = v => {
-    dugme.setAttribute('aria-expanded', v); dugme.querySelector('span').textContent = v ? 'Kapat' : 'Menü';
+    dugme.setAttribute('aria-expanded', v); dugme.querySelector('span').textContent = v ? (dugme.dataset.kapat || 'Kapat') : (dugme.dataset.ac || 'Menü');
     d.body.classList.toggle('menu-acik', v); cek.classList.toggle('acik', v); cek.setAttribute('aria-hidden', !v);
     if (v) cek.querySelector('a').focus({ preventScroll: true });
   };

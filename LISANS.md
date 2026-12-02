@@ -31,3 +31,8 @@ The § construction, the converging and forking lines, the practice-page compass
 
 ## Code
 No external JS or CSS libraries.
+
+## Kiril yazı tipleri (dil-0212)
+- fonts/playfair-normal-cyrillic.woff2, fonts/playfair-italic-cyrillic.woff2: Playfair Display, Copyright The Playfair Display Project Authors, SIL Open Font License 1.1; yalnız Kiril alt kümesi.
+- fonts/manrope-normal-cyrillic.woff2: Manrope, Copyright The Manrope Project Authors, SIL Open Font License 1.1; yalnız Kiril alt kümesi.
+- Çince ve Arapça için yazı tipi indirilmez; ziyaretçinin cihazındaki sistem yazı tipi kullanılır.
