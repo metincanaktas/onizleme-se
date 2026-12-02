@@ -235,7 +235,7 @@
     ust.classList.toggle('gizli', y > sonY && y > 400 && !d.body.classList.contains('menu-acik'));
     sonY = y;
     if (sabitEl) { const r = sosyalEl && sosyalEl.getBoundingClientRect();
-      sabitEl.classList.toggle('gizle', (d.body.classList.contains('ana') && y < innerHeight * .6) || d.body.classList.contains('menu-acik') || !!(r && r.top < innerHeight && r.bottom > 0)); }
+      sabitEl.classList.toggle('gizle', y < innerHeight * .6 || d.body.classList.contains('menu-acik') || !!(r && r.top < innerHeight && r.bottom > 0)); }
     if (giris) giris.style.setProperty('--karar', Math.min(.7, sinir(y / giris.offsetHeight, 0, 1) * .7).toFixed(3));
     if (bant && !azHareket) { const r = bant.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) bant.style.setProperty('--py', (-(1 - (r.top + r.height) / (innerHeight + r.height)) * r.height * .12).toFixed(1) + 'px'); }
     bolumSec(); yollar.forEach(o => o.guncelle()); kelimeGuncelle();
