@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteHazir)document.documentElement.classList.remove('js')},3000);</script>
 </head>
 <body class="">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -86,7 +86,7 @@
     <ol class="akordeon">
     <li class="ak acik" id="aile">
       <button class="ak-dugme" type="button" aria-expanded="true" aria-controls="ak-aile">
-        <span class="alan-no">01</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-tas.webp" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Aile hukuku</h2><span class="arti" aria-hidden="true"></span>
+        <span class="alan-no">01</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-tas.webp" srcset="img/alan-tas-240.webp 240w, img/alan-tas.webp 600w" sizes="68px" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Aile hukuku</h2><span class="arti" aria-hidden="true"></span>
       </button>
       <div class="ak-govde" id="ak-aile"><div>
         <div class="ak-ic">
@@ -98,7 +98,7 @@
     </li>
     <li class="ak" id="is">
       <button class="ak-dugme" type="button" aria-expanded="false" aria-controls="ak-is">
-        <span class="alan-no">02</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-brise.webp" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>İş hukuku</h2><span class="arti" aria-hidden="true"></span>
+        <span class="alan-no">02</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-brise.webp" srcset="img/alan-brise-240.webp 240w, img/alan-brise.webp 600w" sizes="68px" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>İş hukuku</h2><span class="arti" aria-hidden="true"></span>
       </button>
       <div class="ak-govde" id="ak-is"><div>
         <div class="ak-ic">
@@ -110,7 +110,7 @@
     </li>
     <li class="ak" id="kira">
       <button class="ak-dugme" type="button" aria-expanded="false" aria-controls="ak-kira">
-        <span class="alan-no">03</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-cephe.webp" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Kira ve taşınmaz</h2><span class="arti" aria-hidden="true"></span>
+        <span class="alan-no">03</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-cephe.webp" srcset="img/alan-cephe-240.webp 240w, img/alan-cephe.webp 600w" sizes="68px" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Kira ve taşınmaz</h2><span class="arti" aria-hidden="true"></span>
       </button>
       <div class="ak-govde" id="ak-kira"><div>
         <div class="ak-ic">
@@ -122,7 +122,7 @@
     </li>
     <li class="ak" id="ticaret">
       <button class="ak-dugme" type="button" aria-expanded="false" aria-controls="ak-ticaret">
-        <span class="alan-no">04</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-kaburga.webp" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Ticaret hukuku</h2><span class="arti" aria-hidden="true"></span>
+        <span class="alan-no">04</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-kaburga.webp" srcset="img/alan-kaburga-240.webp 240w, img/alan-kaburga.webp 488w" sizes="68px" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Ticaret hukuku</h2><span class="arti" aria-hidden="true"></span>
       </button>
       <div class="ak-govde" id="ak-ticaret"><div>
         <div class="ak-ic">
@@ -134,7 +134,7 @@
     </li>
     <li class="ak" id="miras">
       <button class="ak-dugme" type="button" aria-expanded="false" aria-controls="ak-miras">
-        <span class="alan-no">05</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-kagit.webp" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Miras hukuku</h2><span class="arti" aria-hidden="true"></span>
+        <span class="alan-no">05</span><span class="kucuk-kemer" aria-hidden="true"><img src="img/alan-kagit.webp" srcset="img/alan-kagit-240.webp 240w, img/alan-kagit.webp 600w" sizes="68px" alt="" width="120" height="150" loading="lazy" decoding="async"></span><h2>Miras hukuku</h2><span class="arti" aria-hidden="true"></span>
       </button>
       <div class="ak-govde" id="ak-miras"><div>
         <div class="ak-ic">
@@ -201,6 +201,6 @@
   </div>
   <p class="dev-ad" aria-hidden="true">Sibel <em>Erol</em></p>
 </footer>
-<script src="js/site.js" defer></script>
+<nav class="sabit-eylem" aria-label="WhatsApp ve Instagram"><a href="https://wa.me/905446779394" rel="noopener" target="_blank" aria-label="WhatsApp: +90 544 677 93 94"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8z"/><path d="M9.1 8.6c.3 2.9 2.5 5.4 5.5 6.2l1.2-1.3-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9z"/></svg></a><a href="https://www.instagram.com/av.sibelerol/" rel="noopener" target="_blank" aria-label="Instagram: @av.sibelerol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle class="dolu" cx="16.9" cy="7.1" r=".9"/></svg></a></nav><script src="js/site.js" defer></script>
 </body>
 </html>

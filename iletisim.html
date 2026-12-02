@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteHazir)document.documentElement.classList.remove('js')},3000);</script>
 </head>
 <body class="">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -49,7 +49,7 @@
 <section class="giris sayfa-bas ufuk-bas" data-bolum="00" data-ad="İletişim">
   <div class="giris-isik" aria-hidden="true"></div>
   
-  <div class="ufuk-bas-foto" aria-hidden="true"><img src="img/ufuk.webp" alt="" width="2000" height="1000" decoding="async"><span class="ufuk-hat"></span></div>
+  <div class="ufuk-bas-foto" aria-hidden="true"><img src="img/ufuk.webp" srcset="img/ufuk-1000.webp 1000w, img/ufuk.webp 2000w" sizes="100vw" alt="" width="2000" height="1000" decoding="async"><span class="ufuk-hat"></span></div>
   <div class="wrap giris-ic">
     <div class="ust-etiket belirir" style="--bd:.2s"><a href="index.html">Sibel Erol</a><i aria-hidden="true"></i><span>İletişim</span></div>
     <h1 class="giris-baslik"><span class="satir"><span class="ad">Büro ve <em>iletişim</em></span></span></h1>
@@ -66,14 +66,15 @@
       <span class="bolum-no gor">01</span>
       <div class="kucuk gor">Büro bilgileri</div>
       <dl class="iletisim-liste buyuk">
-        <div class="gor"><dt>Adres</dt><dd>Kemalpaşa, Tarla Sk. No: 24/1, 17100 Çanakkale Merkez/Çanakkale</dd></div>
-        <div class="gor"><dt>Telefon</dt><dd>+90 544 677 93 94</dd></div>
-        <div class="gor"><dt>E-posta</dt><dd><span class="yer">E-posta</span></dd></div>
-        <div class="gor"><dt>KEP adresi</dt><dd><span class="yer">KEP adresi</span></dd></div>
-        <div class="gor"><dt>Baro ve sicil no</dt><dd>Çanakkale Barosu · <span class="yer">Sicil no</span></dd></div>
-        <div class="gor"><dt>Arabuluculuk sicil no</dt><dd><span class="yer">Sicil no</span></dd></div>
+        <div><dt>Adres</dt><dd>Kemalpaşa, Tarla Sk. No: 24/1, 17100 Çanakkale Merkez/Çanakkale</dd></div>
+        <div><dt>Telefon</dt><dd>+90 544 677 93 94</dd></div>
+        <div><dt>E-posta</dt><dd><span class="yer">E-posta</span></dd></div>
+        <div><dt>KEP adresi</dt><dd><span class="yer">KEP adresi</span></dd></div>
+        <div><dt>Baro ve sicil no</dt><dd>Çanakkale Barosu · <span class="yer">Sicil no</span></dd></div>
+        <div><dt>Arabuluculuk sicil no</dt><dd><span class="yer">Sicil no</span></dd></div>
       </dl>
-      <p class="bilgi-not gor">Bilgiler yalnız bilgi satırı olarak verilir; sayfada arama ya da mesaj düğmesi yoktur. Fotoğraf: Lukas Robertson, Unsplash.</p>
+      <div class="sosyal buyuk"><a class="sosyal-dugme" href="https://wa.me/905446779394" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8z"/><path d="M9.1 8.6c.3 2.9 2.5 5.4 5.5 6.2l1.2-1.3-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9z"/></svg><span><b>WhatsApp</b>+90 544 677 93 94</span></a><a class="sosyal-dugme" href="https://www.instagram.com/av.sibelerol/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle class="dolu" cx="16.9" cy="7.1" r=".9"/></svg><span><b>Instagram</b>@av.sibelerol</span></a></div>
+      <p class="bilgi-not">WhatsApp ve Instagram bağlantıları yeni sekmede açılır. Fotoğraf: Lukas Robertson, Unsplash.</p>
     </div>
     <svg class="kapanis-cizim" viewBox="0 0 420 520" aria-hidden="true" data-ciz>
       <circle class="yapi kesik" cx="210" cy="164" r="72"/>
@@ -110,6 +111,6 @@
   </div>
   <p class="dev-ad" aria-hidden="true">Sibel <em>Erol</em></p>
 </footer>
-<script src="js/site.js" defer></script>
+<nav class="sabit-eylem" aria-label="WhatsApp ve Instagram"><a href="https://wa.me/905446779394" rel="noopener" target="_blank" aria-label="WhatsApp: +90 544 677 93 94"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8z"/><path d="M9.1 8.6c.3 2.9 2.5 5.4 5.5 6.2l1.2-1.3-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9z"/></svg></a><a href="https://www.instagram.com/av.sibelerol/" rel="noopener" target="_blank" aria-label="Instagram: @av.sibelerol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle class="dolu" cx="16.9" cy="7.1" r=".9"/></svg></a></nav><script src="js/site.js" defer></script>
 </body>
 </html>

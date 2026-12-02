@@ -1,6 +1,7 @@
 /* Av. Sibel Erol, tasarım önizlemesi. Line-drawing system, staged entrance, scroll-driven mediation line. No libraries. */
 (() => {
   const d = document, root = d.documentElement;
+  window.siteHazir = 1; /* head fallback removes .js if this file never runs */
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fareVar = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const NS = 'http://www.w3.org/2000/svg';
@@ -224,6 +225,7 @@
   const bant = d.querySelector('.ufuk-bant img');
   const acikZemin = [...d.querySelectorAll('.kagit, .devam')];
   let bekliyor = false;
+  const sabitEl = d.querySelector('.sabit-eylem'), sosyalEl = d.querySelector('.sosyal');
   const kaydir = () => {
     bekliyor = false;
     const y = scrollY, H = root.scrollHeight - innerHeight;
@@ -232,6 +234,8 @@
     ust.classList.toggle('acik', acikZemin.some(s => { const r = s.getBoundingClientRect(); return r.top <= 38 && r.bottom > 38; }));
     ust.classList.toggle('gizli', y > sonY && y > 400 && !d.body.classList.contains('menu-acik'));
     sonY = y;
+    if (sabitEl) { const r = sosyalEl && sosyalEl.getBoundingClientRect();
+      sabitEl.classList.toggle('gizle', (d.body.classList.contains('ana') && y < innerHeight * .6) || d.body.classList.contains('menu-acik') || !!(r && r.top < innerHeight && r.bottom > 0)); }
     if (giris) giris.style.setProperty('--karar', Math.min(.7, sinir(y / giris.offsetHeight, 0, 1) * .7).toFixed(3));
     if (bant && !azHareket) { const r = bant.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) bant.style.setProperty('--py', (-(1 - (r.top + r.height) / (innerHeight + r.height)) * r.height * .12).toFixed(1) + 'px'); }
     bolumSec(); yollar.forEach(o => o.guncelle()); kelimeGuncelle();
