@@ -962,5 +962,8 @@ img[src$="alan-kagit.webp"]{filter:grayscale(.75) brightness(1.6) contrast(1.15)
 .foto-bas .bas-foto.yazi-plaka{margin-bottom:64px}
 [dir="rtl"] .yazi-plaka figcaption{left:auto;right:0}
 
+/* EK 1: heading for screen readers only (home h1 -> h3 skip, Lighthouse heading-order) */
+.ekran-okur{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
 /* palet-onerisi: navy-toned photos turned toward petrol; nothing else differs from site.css */
 .giris-deniz img,.ufuk-bant img,.ufuk-bas-foto img,.kucuk-kemer img,.takip img,.plaka-foto img{filter:hue-rotate(-32deg) saturate(.85)}
