@@ -27,9 +27,11 @@
   /* 2. Staged entrance once fonts are ready (max 600 ms wait). */
   Promise.race([d.fonts ? d.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 600))]).then(() => requestAnimationFrame(() => root.classList.add('hazir')));
 
-  /* 3. Home hero: phone crop around the §; desktop moves the drawing so its horizon is the name's baseline. */
+  /* 3. Home hero: phone crop around the §; the drawing's horizontal line lies on the photo's horizon (3b). */
   const art = d.querySelector('.ana .giris-cizim');
-  const tum = art && art.querySelector('.k-tum'), taban = d.querySelector('.taban'), gic = d.querySelector('.ana .giris-ic');
+  const tum = art && art.querySelector('.k-tum');
+  // Sky/sea waterline of img/ufuk-*.webp as a fraction of the image height, measured per file (EK 4, 04.12).
+  const ufukOran = img => (/ufuk-1000\./.test(img.currentSrc || img.src) ? 448.3 : 450.4) / 960;
   const telefonKutu = [...d.querySelectorAll('[data-telefon]')];
   telefonKutu.forEach(s => { s.dataset.masaustu = s.getAttribute('viewBox'); s.dataset.oran = s.getAttribute('preserveAspectRatio'); });
   const kadraj = () => {
@@ -41,24 +43,31 @@
     art.setAttribute('viewBox', mq.matches ? '700 140 720 620' : '0 0 1440 900');
     art.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMid meet' : 'xMidYMid slice');
   };
-  const hizala = () => {
-    if (!art || !taban) return;
-    if (mq.matches) { tum.removeAttribute('transform'); return; }
-    const g = art.getBoundingClientRect(), W = g.width, H = g.height;
-    // The title line may be mid-animation (translated), so measure from its untransformed mask row.
-    const sp = taban.parentElement, satir = sp.parentElement;
-    const by = satir.getBoundingClientRect().top + (taban.getBoundingClientRect().top - sp.getBoundingClientRect().top) - g.top;
-    const s = Math.max(W / 1440, H / 900), offY = (H - 900 * s) / 2;
-    const dy = sinir((by - offY) / s - 450, -220, 220);
-    tum.setAttribute('transform', `translate(0 ${dy.toFixed(1)})`);
+  /* 3b. The night-sea photo sits under the drawing, anchored at the § centre of the untranslated drawing;
+     then the drawing moves so its horizontal line lies on the photo's horizon (owner 04.12). */
+  const svgNokta = (svg, x, y) => {   // viewport position of an svg user point, ignoring inner group transforms
+    const vb = svg.viewBox.baseVal, g = svg.getBoundingClientRect();
+    const s = (/slice/.test(svg.getAttribute('preserveAspectRatio')) ? Math.max : Math.min)(g.width / vb.width, g.height / vb.height);
+    let px = (g.width - vb.width * s) / 2 - vb.x * s + x * s;
+    if (/^matrix\(-1/.test(getComputedStyle(svg).transform)) px = g.width - px;   // rtl mirror
+    return { x: g.left + px, y: g.top + (g.height - vb.height * s) / 2 - vb.y * s + y * s, s };
   };
-  /* 3b. The night-sea photo sits under the drawing: its horizon and moon path meet the § centre. */
   const deniz = d.querySelector('.giris-deniz');
   const denizKonum = () => {
     if (!deniz || !art) return;
-    const m = art.querySelector('.bulusma').getBoundingClientRect(), g = deniz.getBoundingClientRect();
-    deniz.style.setProperty('--ux', (m.left + m.width / 2 - g.left).toFixed(1) + 'px');
-    deniz.style.setProperty('--uy', (m.top + m.height / 2 - g.top).toFixed(1) + 'px');
+    const m = svgNokta(art, 1060, 450), g = deniz.parentElement.getBoundingClientRect(), img = deniz.querySelector('img');
+    deniz.style.setProperty('--ux', (m.x - g.left).toFixed(1) + 'px');
+    deniz.style.setProperty('--uy', (m.y - g.top).toFixed(1) + 'px');
+    const ufukY = g.top + parseFloat(getComputedStyle(img).top) + ufukOran(img) * img.offsetHeight;
+    tum.setAttribute('transform', `translate(0 ${((ufukY - m.y) / m.s).toFixed(2)})`);
+  };
+  /* 3c. Horizon band and contact header: the brass line lies on the same photo's horizon (object-fit: cover). */
+  const hatlar = [...d.querySelectorAll('.ufuk-hat')].map(h => ({ h, img: h.parentElement.querySelector('img') })).filter(o => o.img);
+  const hatKonum = o => {   // r includes the band's scroll parallax (--py), so the line follows the photo
+    const k = o.h.parentElement.getBoundingClientRect(), r = o.img.getBoundingClientRect(), cs = getComputedStyle(o.img);
+    const top = r.top - k.top;
+    const sc = Math.max(r.width / 1920, r.height / 960), hd = 960 * sc, p = parseFloat(cs.objectPosition.split(' ')[1]) / 100;
+    o.h.style.top = (top + (r.height - hd) * p + ufukOran(o.img) * hd - .5).toFixed(1) + 'px';
   };
 
   /* 4. Pointer parallax on header drawings (max 10 px) + brass light following the pointer. */
@@ -237,13 +246,14 @@
     if (sabitEl) { const r = sosyalEl && sosyalEl.getBoundingClientRect();
       sabitEl.classList.toggle('gizle', y < innerHeight * .6 || d.body.classList.contains('menu-acik') || !!(r && r.top < innerHeight && r.bottom > 0)); }
     if (giris) giris.style.setProperty('--karar', Math.min(.7, sinir(y / giris.offsetHeight, 0, 1) * .7).toFixed(3));
-    if (bant && !azHareket) { const r = bant.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) bant.style.setProperty('--py', (-(1 - (r.top + r.height) / (innerHeight + r.height)) * r.height * .12).toFixed(1) + 'px'); }
+    if (bant && !azHareket) { const r = bant.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) bant.style.setProperty('--py', (-(1 - (r.top + r.height) / (innerHeight + r.height)) * r.height * .12).toFixed(1) + 'px'); hatlar.forEach(o => o.img === bant && hatKonum(o)); }
     bolumSec(); yollar.forEach(o => o.guncelle()); kelimeGuncelle();
   };
   addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kaydir); } }, { passive: true });
-  const hazirla = () => { kadraj(); girisTop(); hizala(); denizKonum(); yollar.forEach(o => o.kur()); kaydir(); };
+  const hazirla = () => { kadraj(); girisTop(); denizKonum(); hatlar.forEach(o => hatKonum(o)); yollar.forEach(o => o.kur()); kaydir(); };
   kadraj();
   (d.fonts ? d.fonts.ready : Promise.resolve()).then(hazirla);
+  [deniz && deniz.querySelector('img'), ...hatlar.map(o => o.img)].forEach(im => im && im.addEventListener('load', () => { denizKonum(); hatlar.forEach(o => hatKonum(o)); }));   // srcset file decides the horizon row
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(hazirla, 150); });
 
   /* 13. Phone drawer. */
